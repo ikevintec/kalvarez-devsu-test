@@ -1,0 +1,100 @@
+spring:
+  application:
+    name: ms-accounts
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/ms_accounts_db
+    username: root
+    password: toor
+  jpa:
+    show-sql: false
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  # Redis configuration for caching (Spring Boot 3.x modern properties)
+  data:
+    redis:
+      host: ${SPRING_REDIS_HOST:localhost}
+      port: ${SPRING_REDIS_PORT:6379}
+      timeout: 2000ms
+      database: 0
+      jedis:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+          max-wait: -1ms
+  
+  # Kafka configuration
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        spring.json.type.mapping: "clientAccountCountEvent:com.alvarez.kd.devsu.domain.ClientAccountCountEvent"
+
+# SpringDoc OpenAPI 3 configuration
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+      
+# Configuration for business rules
+business:
+  account:
+    min-balance: 0.00 # Minimum balance allowed (for future use)
+  transaction:
+    max-daily-transactions: 100 # Maximum transactions per day per account (for future use)
+
+# Configuration for external services
+external:
+  services:
+    client:
+      url: http://localhost:8080 # URL of the client microservice
+
+# Feign configuration
+feign:
+  client:
+    config:
+      default:
+        connectTimeout: 5000
+        readTimeout: 10000
+        loggerLevel: basic
+  hystrix:
+    enabled: true
+
+# Cache configuration
+cache:
+  client-validation:
+    ttl: 300 # 5 minutes in seconds
+    max-size: 1000
+
+kafka:
+  topics:
+    client-account-count: "client-account-count-events"
+
+# Management endpoints for health checks
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: when-authorized
+
+server:
+    port: 8081 # Port on which the application will run

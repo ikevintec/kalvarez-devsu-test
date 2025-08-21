@@ -1,0 +1,324 @@
+{
+	"info": {
+		"_postman_id": "f4a6b8c2-3d1e-4b5f-8c9a-1b2c3d4e5f6g",
+		"name": "DevSu Banking System",
+		"description": "Colección completa para probar los microservicios del sistema bancario DevSu",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "MS-Clients",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{clients_base_url}}/actuator/health",
+							"host": ["{{clients_base_url}}"],
+							"path": ["actuator", "health"]
+						}
+					}
+				},
+				{
+					"name": "Listar todos los clientes",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{clients_base_url}}/v1/clients",
+							"host": ["{{clients_base_url}}"],
+							"path": ["v1", "clients"]
+						}
+					}
+				},
+				{
+					"name": "Obtener cliente por ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{clients_base_url}}/v1/clients/1",
+							"host": ["{{clients_base_url}}"],
+							"path": ["v1", "clients", "1"]
+						}
+					}
+				},
+				{
+					"name": "Crear nuevo cliente",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"clientId\": \"nuevo.cliente\",\n  \"password\": \"Password123!\",\n  \"status\": true,\n  \"person\": {\n    \"name\": \"Ana García Martín\",\n    \"gender\": \"Female\",\n    \"age\": 28,\n    \"identification\": \"98765432\",\n    \"address\": \"Calle Nueva 456, Madrid\",\n    \"phone\": \"555-9876\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{clients_base_url}}/v1/clients",
+							"host": ["{{clients_base_url}}"],
+							"path": ["v1", "clients"]
+						}
+					}
+				},
+				{
+					"name": "Actualizar cliente",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"clientId\": \"juan.perez\",\n  \"password\": \"NuevoPassword123!\",\n  \"status\": true,\n  \"person\": {\n    \"name\": \"Juan Pérez García\",\n    \"gender\": \"Male\",\n    \"age\": 31,\n    \"identification\": \"12345678\",\n    \"address\": \"Calle Actualizada 123 #45-67, Bogotá\",\n    \"phone\": \"555-1234\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{clients_base_url}}/v1/clients/1",
+							"host": ["{{clients_base_url}}"],
+							"path": ["v1", "clients", "1"]
+						}
+					}
+				},
+				{
+					"name": "Eliminar cliente",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{clients_base_url}}/v1/clients/3",
+							"host": ["{{clients_base_url}}"],
+							"path": ["v1", "clients", "3"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "MS-Accounts",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{accounts_base_url}}/actuator/health",
+							"host": ["{{accounts_base_url}}"],
+							"path": ["actuator", "health"]
+						}
+					}
+				},
+				{
+					"name": "Listar todas las cuentas",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{accounts_base_url}}/v1/accounts",
+							"host": ["{{accounts_base_url}}"],
+							"path": ["v1", "accounts"]
+						}
+					}
+				},
+				{
+					"name": "Obtener cuenta por ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{accounts_base_url}}/v1/accounts/1",
+							"host": ["{{accounts_base_url}}"],
+							"path": ["v1", "accounts", "1"]
+						}
+					}
+				},
+				{
+					"name": "Obtener cuentas por cliente",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{accounts_base_url}}/v1/accounts/client/1",
+							"host": ["{{accounts_base_url}}"],
+							"path": ["v1", "accounts", "client", "1"]
+						}
+					}
+				},
+				{
+					"name": "Crear nueva cuenta",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"accountNumber\": \"NEW-ACCOUNT-001\",\n  \"accountType\": \"SAVINGS\",\n  \"initialBalance\": 2500.00,\n  \"status\": true,\n  \"clientId\": 1\n}"
+						},
+						"url": {
+							"raw": "{{accounts_base_url}}/v1/accounts",
+							"host": ["{{accounts_base_url}}"],
+							"path": ["v1", "accounts"]
+						}
+					}
+				},
+				{
+					"name": "Actualizar cuenta",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"accountNumber\": \"ACC-001-SAVINGS-UPDATED\",\n  \"accountType\": \"SAVINGS\",\n  \"status\": true,\n  \"clientId\": 1\n}"
+						},
+						"url": {
+							"raw": "{{accounts_base_url}}/v1/accounts/1",
+							"host": ["{{accounts_base_url}}"],
+							"path": ["v1", "accounts", "1"]
+						}
+					}
+				},
+				{
+					"name": "Eliminar cuenta",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{accounts_base_url}}/v1/accounts/2",
+							"host": ["{{accounts_base_url}}"],
+							"path": ["v1", "accounts", "2"]
+						}
+					}
+				},
+				{
+					"name": "Listar transacciones",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{accounts_base_url}}/v1/transactions",
+							"host": ["{{accounts_base_url}}"],
+							"path": ["v1", "transactions"]
+						}
+					}
+				},
+				{
+					"name": "Crear transacción - Depósito",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"accountId\": 1,\n  \"amount\": 750.00,\n  \"description\": \"Depósito desde cajero automático\"\n}"
+						},
+						"url": {
+							"raw": "{{accounts_base_url}}/v1/transactions",
+							"host": ["{{accounts_base_url}}"],
+							"path": ["v1", "transactions"]
+						}
+					}
+				},
+				{
+					"name": "Crear transacción - Retiro",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"accountId\": 1,\n  \"amount\": -200.00,\n  \"description\": \"Retiro en sucursal\"\n}"
+						},
+						"url": {
+							"raw": "{{accounts_base_url}}/v1/transactions",
+							"host": ["{{accounts_base_url}}"],
+							"path": ["v1", "transactions"]
+						}
+					}
+				},
+				{
+					"name": "Reporte de estado de cuenta",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{accounts_base_url}}/v1/reports/account-statement?clientId=1&startDate=2025-01-01&endDate=2025-12-31",
+							"host": ["{{accounts_base_url}}"],
+							"path": ["v1", "reports", "account-statement"],
+							"query": [
+								{
+									"key": "clientId",
+									"value": "1"
+								},
+								{
+									"key": "startDate",
+									"value": "2025-01-01"
+								},
+								{
+									"key": "endDate",
+									"value": "2025-12-31"
+								}
+							]
+						}
+					}
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "clients_base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		},
+		{
+			"key": "accounts_base_url",
+			"value": "http://localhost:8081",
+			"type": "string"
+		}
+	]
+}
